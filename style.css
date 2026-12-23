@@ -1,0 +1,56 @@
+/* Applies to every element: makes sizes easier to calculate */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: system-ui, sans-serif;
+  background: #e8eef7;
+  color: #17233c;
+}
+
+header {
+  max-width: 900px;
+  margin: 0 auto 24px;   /* auto = center it */
+}
+
+/* Flexbox puts the columns side by side */
+.board {
+  display: flex;
+  gap: 16px;             /* space between columns */
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.column {
+  flex: 1;               /* all columns get equal width */
+  padding: 16px;
+  background: white;
+  border-top: 6px solid; /* color is set below */
+  border-radius: 8px;
+}
+
+.todo  { border-top-color: #d9480f; }
+.doing { border-top-color: #e8a400; }
+.done  { border-top-color: #2b8a3e; }
+
+ul {
+  list-style: none;      /* remove bullet dots */
+  padding: 0;
+}
+
+li {
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #f4f6fa;
+  border-radius: 6px;
+}
+
+/* On small screens (phones), stack the columns */
+@media (max-width: 600px) {
+  .board {
+    flex-direction: column;
+  }
+}
